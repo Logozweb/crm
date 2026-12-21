@@ -1,4 +1,5 @@
 "use strict";
+const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const express = require("express");
@@ -7,11 +8,13 @@ const rateLimit = require("express-rate-limit");
 const Database = require("better-sqlite3");
 
 const PORT = process.env.PORT || 3000;
+const HOST = process.env.HOST || "0.0.0.0";
 const DB_PATH = process.env.DB_PATH || path.join(__dirname, "crm.db");
 // Change this! Set ADMIN_KEY in your environment for real use.
 const ADMIN_KEY = process.env.ADMIN_KEY || "change-me-admin-key";
 
 // ---------- Database ----------
+if (DB_PATH !== ":memory:") fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 const db = new Database(DB_PATH);
 db.pragma("journal_mode = WAL");
 db.exec(`
@@ -205,7 +208,7 @@ app.use("/api", (req, res) => res.status(404).json({ error: "Not found" }));
 if (require.main === module) {
   if (ADMIN_KEY === "change-me-admin-key")
     console.warn("WARNING: using the default ADMIN_KEY. Set the ADMIN_KEY environment variable.");
-  app.listen(PORT, () => console.log(`CRM running: http://localhost:${PORT}  (admin: /admin.html)`));
+  app.listen(PORT, HOST, () => console.log(`CRM running: http://${HOST}:${PORT}  (admin: /admin.html)`));
 }
 
 module.exports = { app, db };
