@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM admin</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --text:#1c2230; --muted:#667085; --line:#d9dde5; --brand:#1f6feb; --err:#c62828; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#10141c; --card:#171d29; --text:#e8ecf3; --muted:#98a2b3; --line:#2b3547; --brand:#5b9dff; --err:#ff7b72; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; padding:16px; }
+  .wrap { max-width:1100px; margin:0 auto; }
+  h1 { font-size:1.4rem; margin:8px 0 16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+  .stat b { display:block; font-size:1.6rem; }
+  .stat span { color:var(--muted); font-size:.85rem; }
+  input, button { font:inherit; padding:9px 12px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--text); }
+  button { cursor:pointer; background:var(--brand); border-color:var(--brand); color:#fff; font-weight:600; }
+  button.ghost { background:transparent; color:var(--text); border-color:var(--line); }
+  button.danger { background:transparent; color:var(--err); border-color:var(--err); }
+  .bar { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .bar input { flex:1; min-width:180px; }
+  .tablewrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th { color:var(--muted); font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; }
+  .pager { display:flex; gap:8px; align-items:center; justify-content:flex-end; margin-top:12px; color:var(--muted); }
+  #login { max-width:380px; margin:12vh auto; }
+  .msg { color:var(--err); margin-top:8px; min-height:1.2em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="card">
+    <h1>Admin sign in</h1>
+    <input id="key" type="password" placeholder="Admin key" style="width:100%" autocomplete="current-password">
+    <div class="msg" id="loginMsg"></div>
+    <button id="loginBtn" style="width:100%;margin-top:8px">Sign in</button>
+  </div>
+
+  <div id="app" hidden>
+    <div class="bar" style="justify-content:space-between;align-items:center">
+      <h1 style="margin:0">Customers</h1>
+      <div class="bar" style="margin:0">
+        <button class="ghost" id="exportBtn">Export CSV</button>
+        <button class="ghost" id="logoutBtn">Sign out</button>
+      </div>
+    </div>
+    <div class="card stats" id="stats"></div>
+    <div class="card">
+      <div class="bar"><input id="q" type="search" placeholder="Search email, phone, city, state, country…"></div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Email</th><th>Phone</th><th>City</th><th>State</th><th>Country</th><th>Signed up</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pager"><span id="info"></span><button class="ghost" id="prev">Prev</button><button class="ghost" id="next">Next</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="/admin.js"></script>
+</body>
+</html>
